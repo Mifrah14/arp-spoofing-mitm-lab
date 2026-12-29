@@ -1,4 +1,11 @@
-# ARP Spoofing MITM Attack and Detection Lab
+# 🛡️ ARP Spoofing & Man-in-the-Middle (MITM) Lab
+
+![Kali Linux](https://img.shields.io/badge/Kali_Linux-557C94?style=flat&logo=kalilinux&logoColor=white)
+![Wireshark](https://img.shields.io/badge/Wireshark-1679A7?style=flat&logo=wireshark&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
+![Networking](https://img.shields.io/badge/Networking-0078D4?style=flat&logo=cisco&logoColor=white)
+![ARP](https://img.shields.io/badge/ARP_Spoofing-8A2BE2?style=flat)
+![MITM](https://img.shields.io/badge/MITM_Lab-6A0DAD?style=flat)
 
 A hands-on demonstration of an ARP spoofing Man-in-the-Middle (MITM) attack on an isolated virtual network, including interception of plaintext credentials and a custom Python/Scapy detection script.
 
