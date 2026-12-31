@@ -23,13 +23,21 @@ All VMs run on an isolated VirtualBox Host-Only network (`192.168.56.0/24`), wit
 | Server (victim) | Metasploitable 2 | 192.168.56.103 |
 | Client (victim) | Cloned Kali Linux | 192.168.56.104 |
 
-```
-   Client-VM (.104)  <----->  Metasploitable (.103)
-                normal traffic
+```mermaid
+flowchart TB
+    N["Isolated VirtualBox Host-Only Network<br/>192.168.56.0/24"]
 
-                    becomes:
+    N --> A["Kali Linux - Attacker<br/>192.168.56.101"]
+    N --> C["Client - Victim<br/>192.168.56.104"]
+    N --> S["Metasploitable 2 - Server<br/>192.168.56.103"]
 
-   Client-VM (.104) <--> Attacker Kali (.101) <--> Metasploitable (.103)
+    A -.->|"ARP Spoofing / MITM"| C
+    A -.->|"ARP Spoofing / MITM"| S
+
+    C <-->|"Redirected Network Traffic"| A
+    A <-->|"Forwarded Network Traffic"| S
+
+    A --> W["Wireshark / tcpdump<br/>Traffic Analysis"]
 ```
 
 ARP has no built-in authentication — any device can claim to own any IP address, and others will believe it. This lab exploits that to redirect traffic through the attacker, who forwards it transparently (IP forwarding enabled) so neither victim notices anything changed.
